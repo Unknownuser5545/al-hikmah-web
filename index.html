@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al-Hikmah Institute</title>
+<meta name="description" content="The Al-Hikmah Institute app: programs, faculty, events and donations.">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Al Hikmah">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>
+  // Pick the look before anything draws, so there is no flash.
+  (function () {
+    var s = localStorage.getItem('appearance') || 'system';
+    var dark = s === 'dark' || (s === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    var standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+    document.documentElement.dataset.mode = standalone ? 'app' : 'browser';
+  })();
+</script>
+</head>
+<body>
+  <div id="install" hidden></div>
+  <main id="view" aria-live="polite"></main>
+  <nav id="tabbar" aria-label="Main">
+    <a href="#/home" data-tab="home"><span class="ico" data-icon="house"></span><span>Home</span></a>
+    <a href="#/donate" data-tab="donate"><span class="ico" data-icon="heart"></span><span>Donate</span></a>
+    <a href="#/more" data-tab="more"><span class="ico" data-icon="ellipsis"></span><span>More</span></a>
+  </nav>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

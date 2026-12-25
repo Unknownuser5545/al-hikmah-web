@@ -1,0 +1,25 @@
+name: Update from alhikmahinstitute.org
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/fetch_site.py
+      - name: Save if anything changed
+        run: |
+          git config user.name "site-updater"
+          git config user.email "actions@users.noreply.github.com"
+          # The "checked" time alone is not a change worth a commit.
+          if git diff --quiet -I'"checked"' -- data/site.json; then echo "No changes"; exit 0; fi
+          git add data/site.json
+          git commit -m "Update from alhikmahinstitute.org"
+          git push
