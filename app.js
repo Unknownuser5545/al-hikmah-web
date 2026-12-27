@@ -498,8 +498,8 @@ function settingsView() {
     <p class="foot">${T("Switch how you use the app. The app opens that mode's home screen.")}</p>
 
     <div class="card group">
-      <div class="grow-row">${icon('globe')}<span>${T('Language')}${NEW('2.0.language')}</span>
-        <div class="seg two" style="margin-inline-start:auto;width:150px">${[['en', 'English'], ['ar', 'العربية']].map(([v, l]) => `<button class="${root.lang === v ? 'on' : ''}" data-lang="${v}">${l}</button>`).join('')}</div></div>
+      <div class="grow-row">${icon('globe')}<span style="white-space:nowrap">${T('Language')}${NEW('2.0.language')}</span>
+        <div class="seg two" style="margin-inline-start:auto;width:164px;flex:none">${[['en', 'English'], ['ar', 'العربية']].map(([v, l]) => `<button class="${root.lang === v ? 'on' : ''}" data-lang="${v}">${l}</button>`).join('')}</div></div>
       <div class="grow-row">${icon('halfcircle')}<span>${T('Appearance')}</span><button class="dn${isDark ? ' on' : ''}" id="dn" role="switch" aria-checked="${isDark}" aria-label="${T('Dark mode')}"><span class="stars"></span><span class="orb"></span></button></div>
       ${a !== 'system' ? `<button class="grow-row" id="usePhone" style="color:var(--gold)"><span style="width:22px"></span><span>${T('Use phone setting')}</span></button>` : ''}
       ${row('href="#/settings/light"', 'sun', 'Light theme', LIGHT[root.dataset.light]?.[0] || 'Soft white')}
@@ -730,7 +730,7 @@ function startSplash() {
     land = { s: landSize / 375, x: cx - wideW / 2 + (380.5 / 2088) * wideW, y: cy + (450 - 370) / 900 * landSize };
     Object.assign(wide.style, { left: `${cx - wideW / 2}px`, top: `${r.top}px`, height: `${hH}px` });
   }
-  const A = (node, kf, delay, dur, easing = 'ease-in-out') => node.animate(kf, { delay, duration: dur, easing, fill: 'both' });
+  const A = (node, kf, delay, dur, easing = 'ease-in-out', fill = 'both') => node.animate(kf, { delay, duration: dur, easing, fill });
   const liftKF = land
     ? [{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${land.x - mx}px,${land.y - my}px) scale(${land.s})` }]
     : [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.94)', opacity: 0 }];
@@ -762,7 +762,7 @@ function startSplash() {
     logos.forEach((l) => l.animate(liftKF, { delay: 0.42 * d, duration: 0.42 * d, easing: 'ease-in-out', fill: 'forwards', composite: 'add' }));
     if (land) A(wide, [{ opacity: 0 }, { opacity: 1 }], 0.70 * d, 0.16 * d);
     A(pg, [{ opacity: 1 }, { opacity: 0 }], 0.72 * d, 0.24 * d, 'ease-out');
-    A(pg2, [{ opacity: 1 }, { opacity: 0 }], 0.72 * d, 0.24 * d, 'ease-out');
+    A(pg2, [{ opacity: 1 }, { opacity: 0 }], 0.72 * d, 0.24 * d, 'ease-out', 'forwards');
   } else {
     // Word by word, then the same lift.
     grow(0.38 * d);

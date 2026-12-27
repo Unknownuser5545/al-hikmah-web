@@ -1,9 +1,9 @@
 // Offline support: the app shell is saved on install; site data is fresh when online,
 // last copy when offline; pictures are kept after the first view.
-const SHELL = 'alhikmah-shell-v1';
+const SHELL = 'alhikmah-shell-v2';
 const PICS = 'alhikmah-pics-v1';
-const FILES = ['./', 'index.html', 'styles.css?v=1', 'app.js?v=1', 'manifest.webmanifest', 'data/site.json',
-  'img/logo-wide.png', 'img/logo-wide-dark.png', 'img/logo-square.png', 'icons/apple-touch-icon.png', 'icons/icon-192.png'];
+const FILES = ['./', 'index.html', 'styles.css?v=2.0.1', 'config.js?v=2', 'app.js?v=2.0.1', 'i18n/ar.json', 'manifest.webmanifest', 'data/site.json',
+  'img/logo-wide.png', 'img/logo-wide-dark.png', 'img/logo-square.png', 'img/splash-light.png', 'img/splash-dark.png', 'icons/apple-touch-icon.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
